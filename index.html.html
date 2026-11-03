@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UGC NET Agriculture & Geography — Mock Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#ffffff; --bg2:#f3f5fb; --panel:#ffffff; --card:#f5f7fc;
+--accent:#6c8dff; --accent2:#000; --good:#4ade80; --bad:#f87171; --warn:#a78bfa;
+--text:#000; --muted:#000; --line:#d3d8ea;
+padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0;background:#fff;color:#000;font-family:'Inter',sans-serif;min-height:100%;}
+h1,h2,h3,.brand{font-family:'Sora',sans-serif;}
+.screen{display:none;min-height:100vh;padding:20px;}
+.screen.active{display:block;}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;
+justify-content:space-between;gap:12px;padding:14px 18px;background:rgba(255,255,255,.9);
+backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;margin-bottom:18px;flex-wrap:wrap;}
+.brand{font-weight:700;font-size:17px;}
+.timer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px;
+font-family:'Sora',sans-serif;font-weight:700;font-size:15px;}
+.timer.low{border-color:var(--bad);background:#fde8e8;}
+.btn{border:none;border-radius:14px;padding:11px 20px;font-family:'Inter',sans-serif;font-weight:600;
+font-size:14px;cursor:pointer;transition:transform .15s ease;color:#000;}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#a78bfa);color:#000;}
+.btn-ghost{background:var(--card);color:#000;border:1px solid var(--line);}
+.btn-outline{background:transparent;color:#000;border:1px solid var(--accent);}
+.btn-danger{background:transparent;color:#000;border:1px solid var(--bad);}
+.btn-warn{background:transparent;color:#000;border:1px solid var(--warn);}
+.btn-success{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+
+.hero{max-width:640px;margin:6vh auto 0;text-align:center;}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px;line-height:1.15;color:#000;}
+.hero p{color:#000;font-size:15px;line-height:1.6;}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:24px 24px 24px 4px;
+padding:24px 26px;margin:28px auto;max-width:640px;text-align:left;}
+.rules li{margin-bottom:9px;color:#000;font-size:14.5px;line-height:1.5;}
+.check-row{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto 22px;
+background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;}
+.check-row input{width:18px;height:18px;accent-color:var(--accent);}
+.center{text-align:center;}
+.gate-card{max-width:420px;margin:14vh auto 0;background:var(--panel);border:1px solid var(--line);border-radius:26px 26px 26px 4px;padding:30px 28px;text-align:center;}
+.gate-card h2{margin:0 0 8px;}
+.gate-card p{font-size:14px;line-height:1.5;margin:0;}
+.field{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px;font-family:'Inter',sans-serif;color:#000;background:var(--card);margin:16px 0 8px;outline:none;}
+.field:focus{border-color:var(--accent);}
+.err{color:#000;background:#fde8e8;border-radius:10px;font-size:13px;}
+.err:not(:empty){padding:8px 12px;margin-bottom:10px;}
+.hint{background:#fff7d6;border:1px solid #f0d878;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;margin-top:14px;color:#000;}
+body.exam-on{-webkit-user-select:none;user-select:none;}
+#fsOverlay{position:fixed;inset:0;background:#fff;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;}
+.footer-credit{text-align:center;color:#000;font-size:12.5px;margin-top:36px;}
+
+.pw-wrap{position:relative;margin:16px 0 8px;}
+.pw-wrap .field{margin:0;padding-right:48px;}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:4px;line-height:1;opacity:.7;display:flex;align-items:center;justify-content:center;}
+.eye-btn:hover{opacity:1;}
+.eye-btn svg{width:20px;height:20px;fill:none;stroke:#333;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.eye-btn.showing svg .pupil{display:none;}
+.eye-btn.showing svg .slash{display:block;}
+.eye-btn svg .slash{display:none;}
+
+.exam-wrap{display:grid;grid-template-columns:1fr 300px;gap:16px;max-width:1180px;margin:0 auto;}
+@media(max-width:860px){.exam-wrap{grid-template-columns:1fr;}}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:26px 26px 26px 4px;
+padding:26px 28px;min-height:340px;}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.unit-tag{background:rgba(108,141,255,.18);color:#000;border-radius:999px;padding:5px 14px;
+font-size:12.5px;font-weight:600;display:none;}
+.qnum{color:#000;font-size:13px;}
+.passage{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+font-size:13.5px;color:#000;line-height:1.6;margin-bottom:16px;}
+.qtext{font-size:17px;line-height:1.55;margin-bottom:20px;font-weight:500;}
+.opt{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);
+border-radius:16px;padding:13px 16px;margin-bottom:10px;cursor:pointer;font-size:14.5px;transition:.15s;}
+.opt:hover{border-color:var(--accent);}
+.opt.selected{border-color:var(--accent);background:rgba(108,141,255,.15);}
+.opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid #000;flex:0 0 18px;margin-top:1px;}
+.opt.selected .dot{border-color:var(--accent);background:var(--accent);}
+.nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap;}
+.nav-row .left, .nav-row .right{display:flex;gap:10px;flex-wrap:wrap;}
+
+.palette{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:18px;
+height:fit-content;position:sticky;top:100px;}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;font-size:11.5px;color:#000;}
+.legend div{display:flex;align-items:center;gap:6px;}
+.sw{width:11px;height:11px;border-radius:4px;flex:0 0 11px;}
+.grid-q{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:16px;}
+.pbtn{aspect-ratio:1;border-radius:10px;border:none;font-family:'Sora',sans-serif;font-weight:700;
+font-size:12.5px;cursor:pointer;color:#000;display:flex;align-items:center;justify-content:center;}
+.pbtn.cur{outline:2px solid #000;}
+.st-nv{background:#e3e6f2;color:#000;}
+.st-na{background:var(--bad);}
+.st-an{background:var(--good);}
+.st-mk{background:var(--warn);}
+
+.result-wrap{max-width:820px;margin:0 auto;}
+.score-hero{background:var(--panel);border:1px solid var(--line);border-radius:26px 26px 26px 4px;
+padding:30px;text-align:center;margin-bottom:20px;}
+.score-hero .big{font-family:'Sora',sans-serif;font-weight:800;font-size:52px;color:#000;}
+.stat-row{display:flex;justify-content:center;gap:26px;margin-top:14px;flex-wrap:wrap;}
+.stat{color:#000;font-size:13px;}
+.stat b{color:#000;font-size:16px;display:block;font-family:'Sora',sans-serif;}
+table.unit-tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);
+border-radius:18px;overflow:hidden;margin-bottom:22px;}
+table.unit-tbl th,table.unit-tbl td{padding:11px 14px;font-size:13.5px;text-align:left;border-bottom:1px solid var(--line);color:#000;}
+table.unit-tbl th{font-weight:600;font-size:12px;}
+.review-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;}
+.review-card.wrong{border-color:rgba(248,113,113,.7);}
+.review-card.right{border-color:rgba(74,222,128,.8);}
+.rlabel{font-size:12px;font-weight:700;margin-bottom:6px;color:#000;}
+.ans-line{font-size:13px;color:#000;margin-top:4px;}
+
+.admin-wrap{max-width:900px;margin:0 auto;}
+.admin-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;}
+.admin-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px;}
+.admin-card .q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.admin-card .q-num{font-weight:700;font-size:14px;color:var(--accent);}
+.admin-card .q-text{font-size:14.5px;line-height:1.5;margin-bottom:8px;}
+.admin-card .opts-list{font-size:13px;color:#333;margin-bottom:8px;}
+.admin-card .opts-list span{display:inline-block;margin-right:12px;}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.form-row{margin-bottom:12px;}
+.form-row label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;}
+.form-row select,.form-row input,.form-row textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:var(--card);}
+.form-row textarea{min-height:70px;resize:vertical;}
+.opt-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:600px){.opt-inputs{grid-template-columns:1fr;}}
+.admin-link{font-size:12px;color:#6c8dff;cursor:pointer;text-decoration:underline;margin-top:16px;display:inline-block;}
+.admin-link:hover{color:#4a6fd8;}
+
+@media print{
+.btn,.footer-credit,.admin-link{display:none!important;}
+.screen{min-height:0;padding:0;}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+tr,.review-card,.score-hero{page-break-inside:avoid;}
+.result-wrap{max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="screen active" id="gateScreen">
+<div class="gate-card">
+<h2>🔒 Enter Password</h2>
+<p>A password is required to start the test.</p>
+<div class="hint">💡 Hint: Ask your Professor</div>
+<div class="pw-wrap">
+<input type="password" id="pwInput" class="field" placeholder="Password" autocomplete="off">
+<button type="button" class="eye-btn" data-target="pwInput" title="Show/Hide" aria-label="Show password">
+<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle class="pupil" cx="12" cy="12" r="3"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg>
+</button>
+</div>
+<div class="err" id="pwErr"></div>
+<button class="btn btn-primary" id="pwBtn" style="padding:12px 30px;">Unlock →</button>
+<div style="margin-top:18px;">
+<span class="admin-link" id="adminLink">🔑 Admin Login</span>
+</div>
+</div>
+</div>
+
+<div class="screen" id="nameScreen">
+<div class="gate-card">
+<h2>Your Name</h2>
+<p>Please enter your name before starting the test.</p>
+<input type="text" id="nameInput" class="field" placeholder="Full name" autocomplete="off">
+<div class="err" id="nameErr"></div>
+<button class="btn btn-primary" id="nameBtn" style="padding:12px 30px;">Continue →</button>
+</div>
+</div>
+
+<div class="screen" id="restartScreen">
+<div class="gate-card">
+<h2>🔁 Password to Restart</h2>
+<p>Enter the password to restart the test.</p>
+<div class="hint">💡 Hint: Ask your Professor</div>
+<div class="pw-wrap">
+<input type="password" id="rsInput" class="field" placeholder="Password" autocomplete="off">
+<button type="button" class="eye-btn" data-target="rsInput" title="Show/Hide" aria-label="Show password">
+<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle class="pupil" cx="12" cy="12" r="3"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg>
+</button>
+</div>
+<div class="err" id="rsErr"></div>
+<button class="btn btn-primary" id="rsBtn" style="padding:12px 30px;">Restart →</button>
+</div>
+</div>
+
+<div class="screen" id="adminLoginScreen">
+<div class="gate-card">
+<h2>🔑 Admin Login</h2>
+<p>Enter the password for the teacher panel.</p>
+<div class="pw-wrap">
+<input type="password" id="adminPwInput" class="field" placeholder="Admin Password" autocomplete="off">
+<button type="button" class="eye-btn" data-target="adminPwInput" title="Show/Hide" aria-label="Show password">
+<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle class="pupil" cx="12" cy="12" r="3"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg>
+</button>
+</div>
+<div class="err" id="adminPwErr"></div>
+<button class="btn btn-primary" id="adminPwBtn" style="padding:12px 30px;">Login →</button>
+<button class="btn btn-ghost" id="adminBackBtn" style="margin-top:10px;">← Back</button>
+</div>
+</div>
+
+<div class="screen" id="adminPanel">
+<div class="admin-wrap">
+<div class="admin-top">
+<div>
+<h2 style="margin:0;">🛠️ Admin Panel</h2>
+<p style="margin:4px 0 0;font-size:13px;color:#555;">Add / edit / delete questions. Changes are saved in localStorage.</p>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
+<button class="btn btn-success" id="addQBtn">+ Add Question</button>
+<button class="btn btn-primary" id="saveAllBtn">💾 Save All</button>
+<button class="btn btn-ghost" id="adminExitBtn">Exit Admin</button>
+</div>
+</div>
+
+<div id="addFormBox" style="display:none;margin-bottom:20px;">
+<div class="admin-card">
+<h3 style="margin-top:0;" id="formTitle">New Question</h3>
+<div class="form-row">
+<label>Question Text</label>
+<textarea id="fText" placeholder="Write the question..."></textarea>
+</div>
+<div class="form-row">
+<label>Options (4)</label>
+<div class="opt-inputs">
+<input type="text" id="fOpt0" placeholder="Option 1">
+<input type="text" id="fOpt1" placeholder="Option 2">
+<input type="text" id="fOpt2" placeholder="Option 3">
+<input type="text" id="fOpt3" placeholder="Option 4">
+</div>
+</div>
+<div class="form-row">
+<label>Correct Option (1-4)</label>
+<select id="fAns">
+<option value="0">1</option>
+<option value="1">2</option>
+<option value="2">3</option>
+<option value="3">4</option>
+</select>
+</div>
+<div style="display:flex;gap:10px;">
+<button class="btn btn-primary" id="saveQBtn">Save Question</button>
+<button class="btn btn-ghost" id="cancelQBtn">Cancel</button>
+</div>
+</div>
+</div>
+
+<div id="adminQList"></div>
+</div>
+</div>
+
+<div class="screen" id="startScreen">
+<div class="hero">
+<h1>UGC NET Agriculture Geography Mock Test</h1>
+<p>50 Questions - 5 Units</p>
+</div>
+<div class="rules">
+<h3 style="margin-top:0;">Instructions</h3>
+<ul>
+<li>कुल 50 प्रश्न, समय: 50 मिनट। हर प्रश्न के 4 विकल्प हैं, एक चुनें।</li>
+<li>दायीं तरफ का Question Palette बताता है कौन सा प्रश्न answered / not answered / marked for review है।</li>
+<li>Negative marking नहीं है — हर प्रश्न का जवाब देने की कोशिश करें।</li>
+<li><b>हरा</b> = Answered, <b>लाल</b> = Not Answered, <b>बैंगनी</b> = Marked for Review, ग्रे = Not Visited।</li>
+<li>समय खत्म होने पर टेस्ट अपने-आप submit हो जाएगा।</li>
+<li><b>ज़रूरी:</b> अगर आपने कोई दूसरा tab या window खोली, तो टेस्ट तुरंत अपने-आप submit हो जाएगा।</li>
+</ul>
+</div>
+<label class="check-row"><input type="checkbox" id="agreeBox"> I have read the instructions.</label>
+<div class="center"><button class="btn btn-primary" id="startBtn" disabled style="padding:14px 34px;font-size:15px;">Start Test →</button></div>
+</div>
+
+<div class="screen" id="examScreen">
+<div class="topbar">
+<div class="brand">UGC NET <span>Agriculture & Geography</span> Mock Test</div>
+<div style="display:flex;align-items:center;gap:12px;">
+<div class="timer" id="timerBox">50:00</div>
+<button class="btn btn-danger" id="submitBtn">Submit Test</button>
+</div>
+</div>
+<div class="exam-wrap">
+<div class="qcard">
+<div class="qmeta">
+<span class="unit-tag" id="unitTag"></span>
+<span class="qnum" id="qNumLabel"></span>
+</div>
+<div class="passage" id="passageBox" style="display:none;"></div>
+<div class="qtext" id="qText"></div>
+<div id="optsBox"></div>
+<div class="nav-row">
+<div class="left">
+<button class="btn btn-ghost" id="prevBtn">← Previous</button>
+<button class="btn btn-outline" id="clearBtn">Clear Response</button>
+</div>
+<div class="right">
+<button class="btn btn-warn" id="markBtn">Mark for Review & Next</button>
+<button class="btn btn-primary" id="nextBtn">Save & Next →</button>
+</div>
+</div>
+</div>
+<div class="palette">
+<div class="legend">
+<div><span class="sw st-an"></span>Answered</div>
+<div><span class="sw st-na"></span>Not answered</div>
+<div><span class="sw st-mk"></span>Marked</div>
+<div><span class="sw st-nv"></span>Not visited</div>
+</div>
+<div class="grid-q" id="paletteGrid"></div>
+<div style="font-size:12px;text-align:center;">Tap a question number to jump to it</div>
+</div>
+</div>
+</div>
+
+<div class="screen" id="resultScreen">
+<div class="result-wrap">
+<div class="score-hero">
+<div id="resName" style="font-size:16px;font-weight:700;margin-bottom:4px;"></div>
+<div id="resNote" style="font-size:13px;margin-bottom:6px;">Your Score</div>
+<div class="big" id="scoreBig">0/100</div>
+<div class="stat-row">
+<div class="stat"><b id="stAttempt">0</b>Attempted</div>
+<div class="stat"><b id="stNotAttempt">0</b>Not Attempted</div>
+<div class="stat"><b id="stCorrect">0</b>Correct</div>
+<div class="stat"><b id="stWrong">0</b>Wrong</div>
+<div class="stat"><b id="stSkip">0</b>Skipped</div>
+<div class="stat"><b id="stPct">0%</b>Percentage</div>
+</div>
+</div>
+
+<div class="center" style="margin:6px 0 20px;">
+<button class="btn btn-primary" id="keyBtn" style="padding:13px 30px;">📋 Answer Key</button>
+</div>
+
+<div id="keyBox" style="display:none;">
+<h3>Answer Key</h3>
+<div style="overflow-x:auto;">
+<table class="unit-tbl">
+<thead>
+<tr><th>Q.No</th><th>Correct Option</th><th>Your Option</th><th>Result</th></tr>
+</thead>
+<tbody id="keyTbody"></tbody>
+</table>
+</div>
+
+<h3>Answer Review</h3>
+<div id="reviewList"></div>
+
+<div class="center" style="margin:20px 0 6px;">
+<button class="btn btn-outline" id="pdfBtn" style="padding:13px 30px;">🖨️ Print / Save as PDF</button>
+</div>
+</div>
+
+<div class="center" style="margin:24px 0 36px;"><button class="btn btn-primary" id="retakeBtn" style="padding:13px 30px;">Retake Test</button></div>
+</div>
+</div>
+
+<div id="fsOverlay">
+<div class="gate-card" style="margin:0;">
+<h2>⚠️ Full screen exited</h2>
+<p>Return to full screen to continue the test. Questions stay hidden and the timer keeps running.</p>
+<button class="btn btn-primary" id="fsBackBtn" style="padding:12px 30px;margin-top:18px;">Return to Full Screen</button>
+</div>
+</div>
+
+<script>
+// sawal: [unit, question, options, sahi index]
+const DEFAULT_Q = [
+[1,"The term 'agriculture' is derived from the Latin words:",["ager (field) and cultura (cultivation)", "agri (water) and cultus (care)", "ager (land) and colere (settle)", "agrum (grain) and cultura (store)"],0],
+[1,"The primary concern of agricultural geography is:",["Study of industrial location and trade", "Study of urban settlement patterns only", "Study of spatial variation in agricultural activities and the factors responsible for it", "Study of climatic changes only"],2],
+[1,"In the systematic approach to agricultural geography, the study is organised by:",["Individual regions with all their crops", "Individual agricultural phenomena (e.g. a crop or practice) across many regions", "Political boundaries only", "Historical periods only"],1],
+[1,"The regional approach to agricultural geography primarily aims at:",["Studying one crop worldwide", "Studying only livestock", "Studying agricultural landscape of a region as a whole to delimit agricultural regions", "Studying only food processing"],2],
+[1,"'Geography of Wheat' or 'Geography of Tea' is an example of which approach?",["Regional approach", "Ecological approach", "Commodity approach", "Historical approach"],2],
+[1,"The ecological approach to agricultural geography emphasises:",["Crop–environment relationships and the agro-ecosystem", "Market prices only", "Government policy only", "Settlement morphology"],0],
+[1,"'An Agricultural Atlas of India: A Geographical Analysis' is the work of:",["M. Shafi", "Jasbir Singh", "S. P. Chatterjee", "V. L. S. Prakasa Rao"],1],
+[1,"'Land Utilization in Eastern Uttar Pradesh' (1960) was written by:",["Jasbir Singh", "M. S. Randhawa", "Mohammad Shafi", "R. L. Singh"],2],
+[1,"Agriculture is classified in economic geography as:",["Secondary activity", "Primary activity", "Tertiary activity", "Quaternary activity"],1],
+[1,"Eight primary centres of origin of cultivated plants were proposed (1926) by:",["Carl Sauer", "Derwent Whittlesey", "J. H. von Thunen", "N. I. Vavilov"],3],
+[2,"Which of the following is a PHYSICAL determinant of agriculture?",["Land tenure system", "Soil and climate", "Size of holdings", "Credit facilities"],1],
+[2,"Which of the following is an INSTITUTIONAL factor influencing agriculture?",["Rainfall", "Soil texture", "Land tenure and land reforms", "Slope of land"],2],
+[2,"'Typology of World Agriculture' (1977) is associated with:",["Derwent Whittlesey", "Jan Kostrowicki", "Olof Jonasson", "Robert Sinclair"],1],
+[2,"Derwent Whittlesey (1936) divided the agricultural regions of the world into how many major types?",["10", "11", "12", "13"],3],
+[2,"Which of the following was NOT a criterion used by Whittlesey for classification?",["Crop and livestock combination", "Intensity of land use", "Degree of mechanisation / methods of farming", "Soil fertility index"],3],
+[2,"Which of the following is NOT one of Whittlesey's agricultural regions?",["Nomadic herding", "Mediterranean agriculture", "Commercial plantation agriculture", "Collective farming"],3],
+[2,"Shifting cultivation in Indonesia and Malaysia is known as:",["Milpa", "Ladang", "Chena", "Jhum"],1],
+[2,"Which of the following is a characteristic of plantation agriculture?",["Small subsistence holdings", "Large estates, monoculture and capital intensity", "Shifting of fields every year", "Mixed cropping only"],1],
+[2,"'Sovkhoz' in the former USSR referred to:",["Collective farm", "Private garden plot", "State farm", "Cooperative dairy"],2],
+[2,"Viticulture (grape cultivation) and citrus fruits are most typical of:",["Mediterranean agriculture", "Commercial grain farming", "Nomadic herding", "Intensive subsistence rice farming"],0],
+[3,"In India's land utilisation statistics, land use is classified into how many categories?",["Five", "Seven", "Nine", "Eleven"],2],
+[3,"If the net sown area of a district is 200 ha and the gross cropped area is 260 ha, its cropping intensity is:",["76.9%", "113%", "130%", "160%"],2],
+[3,"The land capability classification of the USDA divides land into how many classes?",["Four", "Six", "Eight", "Ten"],2],
+[3,"In the USDA land capability classification, which class has the FEWEST limitations for agricultural use?",["Class I", "Class IV", "Class VI", "Class VIII"],0],
+[3,"In Kendall's ranking coefficient method of agricultural productivity, a LOWER value of the coefficient indicates:",["Lower productivity", "Higher productivity", "Higher cropping intensity only", "More fallow land"],1],
+[3,"Weaver's crop combination technique (1954) was originally applied to:",["Indian Punjab", "The Middle West of the USA", "Western Europe", "Japan"],1],
+[3,"In Weaver's method the standard deviation formula is D = Σd²/n, where 'd' is:",["Difference between actual crop percentage and theoretical percentage", "Distance from the market", "Difference in yield between two years", "Rank difference"],0],
+[3,"Which crop combination method is a modification of Weaver's method?",["Rafiullah's method", "Kendall's method", "Doi's method", "Bhatia's method"],2],
+[3,"Which of the following is NOT a method of crop combination analysis?",["Weaver's method", "Doi's method", "Rafiullah's method", "Kendall's ranking coefficient method"],3],
+[3,"In India's land use statistics, 'current fallow' refers to land left uncultivated for:",["Less than one agricultural year", "One to five years", "More than five years", "Permanently"],0],
+[4,"Von Thunen's 'Der Isolierte Staat' (The Isolated State) was first published in:",["1726", "1826", "1926", "1876"],1],
+[4,"Which of the following is NOT an assumption of Von Thunen's model?",["An isolated state with a single central market", "A uniform (homogeneous) plain", "Transport cost proportional to distance", "Variations in soil fertility across the plain"],3],
+[4,"According to Von Thunen, the innermost ring around the market is devoted to:",["Forestry", "Livestock ranching", "Market gardening and intensive dairying", "Three-field grain system"],2],
+[4,"In Von Thunen's model, the second zone from the market is occupied by:",["Forestry (fuelwood and timber)", "Dairying", "Ranching", "Vegetables"],0],
+[4,"In Von Thunen's model, the outermost ring is characterised by:",["Market gardening", "Forestry", "Livestock rearing / ranching", "Intensive grain cultivation"],2],
+[4,"Sinclair's (1967) modification of Von Thunen's theory states that around a growing city:",["Land-use intensity increases with distance from the city at the urban fringe", "Land-use intensity is always highest next to the market", "Forests occupy the innermost zone", "Transport costs have no effect"],0],
+[4,"The 'input cost theory' of agricultural location was propounded by:",["Olof Jonasson", "J. H. von Thunen", "Alfred Weber", "August Losch"],0],
+[4,"The central concept used by Von Thunen to explain agricultural land use is:",["Comparative advantage", "Economic (location) rent", "Central place hierarchy", "Threshold population"],1],
+[4,"Johann Heinrich von Thunen was a:",["French agronomist", "British geographer", "German landowner-economist (estate at Tellow)", "American soil scientist"],2],
+[4,"According to Von Thunen's logic, when transport costs fall, the zone of each land use:",["Contracts towards the market", "Extends outward from the market", "Disappears entirely", "Is unaffected"],1],
+[5,"The Planning Commission of India (1989) divided the country into how many agro-climatic regions?",["10", "15", "20", "25"],1],
+[5,"Under the National Agricultural Research Project (NARP), India was divided into about how many agro-climatic zones?",["57", "92", "127", "200"],2],
+[5,"The High Yielding Varieties Programme (Green Revolution) in India began in:",["1951–52", "1966–67", "1975–76", "1991–92"],1],
+[5,"Who is regarded as the 'Father of the Green Revolution in India'?",["Norman Borlaug", "Verghese Kurien", "M. S. Swaminathan", "Jasbir Singh"],2],
+[5,"Initially the Green Revolution in India mainly benefited which crop and region?",["Wheat in Punjab, Haryana and western Uttar Pradesh", "Rice in Assam and Odisha", "Jute in West Bengal", "Millets in Rajasthan"],0],
+[5,"Which of the following is a negative impact of the Green Revolution in India?",["Reduction in wheat output", "Widening of regional and inter-personal disparities", "Decline in irrigated area", "Fall in fertiliser use"],1],
+[5,"The 'Bringing Green Revolution to Eastern India (BGREI)' programme does NOT include the state of:",["Bihar", "Odisha", "Assam", "Punjab"],3],
+[5,"The term 'Evergreen Revolution' was proposed by:",["Norman Borlaug", "M. S. Swaminathan", "Verghese Kurien", "C. Subramaniam"],1],
+[5,"The first major land reform measure after Independence in India was:",["Ceiling on landholdings", "Consolidation of holdings", "Abolition of intermediaries (zamindari)", "Bhoodan movement"],2],
+[5,"'Operation Flood' (White Revolution), launched in 1970, relates to:",["Flood control", "Dairy development led by the NDDB", "Fisheries expansion", "Oilseed production"],1]
+];
+
+const KEY = 'ugcNetQuestions_v2';
+let Q;
+try {
+  localStorage.removeItem('ugcNetQuestions');
+  const s = localStorage.getItem(KEY);
+  Q = s ? JSON.parse(s) : structuredCopy();
+} catch (err) {
+  Q = structuredCopy();
+}
+function structuredCopy() { return JSON.parse(JSON.stringify(DEFAULT_Q)); }
+
+// sab kuch ek jagah
+const st = {
+  n: Q.length, ans: [], pick: [], mark: [], seen: [],
+  i: 0, secs: 3000, tid: null, edit: -1,
+  user: '', auto: false, live: false, why: '',
+  busy: false, t0: 0   // busy = confirm box khula hai, t0 = test start time
+};
+
+const el = id => document.getElementById(id);
+const on = (id, ev, fn) => el(id).addEventListener(ev, fn);
+
+function fresh() {
+  st.n = Q.length;
+  st.ans = new Array(st.n).fill(-1);
+  st.pick = new Array(st.n).fill(-1);
+  st.mark = new Array(st.n).fill(false);
+  st.seen = new Array(st.n).fill(false);
+}
+fresh();
+
+// start password ek baar 'agriculture', agli baar 'agriculture1'
+let startPw = 'agriculture';
+const restartPw = 'geography';
+try {
+  const last = localStorage.getItem('ugcPwState');
+  const next = last === 'A' ? 'B' : 'A';
+  startPw = next === 'A' ? 'agriculture' : 'agriculture1';
+  localStorage.setItem('ugcPwState', next);
+} catch (err) {}
+
+function go(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  el(screen).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function gate(inputId, errId, pw, cb) {
+  const typed = el(inputId).value.trim().toLowerCase();
+  if (typed !== pw) {
+    el(errId).textContent = 'Wrong password, please try again.';
+    return;
+  }
+  el(errId).textContent = '';
+  el(inputId).value = '';
+  cb();
+}
+
+document.querySelectorAll('.eye-btn').forEach(btn => {
+  btn.onclick = () => {
+    const box = el(btn.dataset.target);
+    const hidden = box.type === 'password';
+    box.type = hidden ? 'text' : 'password';
+    btn.classList.toggle('showing', hidden);
+  };
+});
+
+// ---------- fullscreen ----------
+const inFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+
+function fullOn() {
+  const d = document.documentElement;
+  const f = d.requestFullscreen || d.webkitRequestFullscreen;
+  if (!f) return;
+  try {
+    const r = f.call(d);
+    if (r && r.catch) r.catch(() => {});
+  } catch (err) {}
+}
+function fullOff() {
+  if (!inFull()) return;
+  const f = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!f) return;
+  try {
+    const r = f.call(document);
+    if (r && r.catch) r.catch(() => {});
+  } catch (err) {}
+}
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => {
+  document.addEventListener(ev, () => {
+    if (st.live) el('fsOverlay').style.display = inFull() ? 'none' : 'flex';
+  });
+});
+on('fsBackBtn', 'click', fullOn);
+
+// doosra tab ya koi bhi app khuli toh test khatam
+function kickOut() {
+  if (!st.live) return;
+  st.why = 'tab';
+  st.auto = true;
+  clearInterval(st.tid);
+  submitNow();
+}
+
+// same browser mein naya tab
+document.addEventListener('visibilitychange', () => {
+  if (st.live && document.hidden) kickOut();
+});
+
+// browser ke bahar koi dusri app / window (alt+tab, notification, split screen)
+window.addEventListener('blur', () => {
+  if (!st.live || st.busy) return;
+  if (Date.now() - st.t0 < 2000) return;   // fullscreen on hote waqt jhoota blur aa jata hai
+  setTimeout(() => {
+    if (st.live && !st.busy && !document.hasFocus()) kickOut();
+  }, 250);
+});
+
+for (const ev of ['contextmenu', 'copy', 'cut', 'paste', 'dragstart']) {
+  document.addEventListener(ev, e => { if (st.live) e.preventDefault(); });
+}
+document.addEventListener('keydown', e => {
+  if (!st.live) return;
+  const k = e.key.toLowerCase();
+  if (e.key === 'F12') return e.preventDefault();
+  if (e.ctrlKey && ['c', 'x', 'v', 'u', 's', 'p', 'a'].includes(k)) return e.preventDefault();
+  if (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(k)) e.preventDefault();
+});
+
+// ---------- gate, naam, restart ----------
+on('pwBtn', 'click', () => gate('pwInput', 'pwErr', startPw, () => go('nameScreen')));
+on('rsBtn', 'click', () => gate('rsInput', 'rsErr', restartPw, restart));
+on('nameBtn', 'click', () => {
+  const v = el('nameInput').value.trim();
+  if (!v) {
+    el('nameErr').textContent = 'Please enter your name.';
+    return;
+  }
+  st.user = v;
+  el('nameErr').textContent = '';
+  go('startScreen');
+});
+on('retakeBtn', 'click', () => go('restartScreen'));
+
+// enter dabane par button click
+for (const [inp, btn] of [['pwInput', 'pwBtn'], ['rsInput', 'rsBtn'], ['nameInput', 'nameBtn'], ['adminPwInput', 'adminPwBtn']]) {
+  on(inp, 'keydown', e => { if (e.key === 'Enter') el(btn).click(); });
+}
+
+function restart() {
+  fresh();
+  st.live = false; st.why = ''; st.auto = false;
+  st.i = 0; st.secs = 3000;
+  clearInterval(st.tid);
+  el('timerBox').textContent = '50:00';
+  el('timerBox').classList.remove('low');
+  el('agreeBox').checked = false;
+  el('startBtn').disabled = true;
+  el('nameInput').value = '';
+  st.user = '';
+  go('nameScreen');
+}
+
+on('agreeBox', 'change', e => { el('startBtn').disabled = !e.target.checked; });
+on('startBtn', 'click', begin);
+on('submitBtn', 'click', () => {
+  const done = st.ans.filter(a => a !== -1).length;
+  const msg = `You have answered ${done} questions, ${st.n - done} remaining.\nDo you want to submit the test?`;
+  st.busy = true;
+  const ok = confirm(msg);
+  setTimeout(() => { st.busy = false; }, 500);
+  if (ok) {
+    clearInterval(st.tid);
+    submitNow();
+  }
+});
+
+on('prevBtn', 'click', () => jump(st.i - 1));
+on('nextBtn', 'click', () => {
+  st.seen[st.i] = true;
+  st.ans[st.i] = st.pick[st.i];
+  if (st.ans[st.i] !== -1) st.mark[st.i] = false;
+  jump(st.i + 1);
+  paintPalette();
+});
+on('markBtn', 'click', () => {
+  st.ans[st.i] = st.pick[st.i];
+  st.mark[st.i] = true;
+  st.seen[st.i] = true;
+  jump(st.i + 1);
+  paintPalette();
+});
+on('clearBtn', 'click', () => {
+  st.ans[st.i] = -1;
+  st.pick[st.i] = -1;
+  paintQuestion();
+  paintPalette();
+});
+
+on('keyBtn', 'click', () => {
+  const box = el('keyBox');
+  const wasOpen = box.style.display !== 'none';
+  box.style.display = wasOpen ? 'none' : 'block';
+  el('keyBtn').textContent = wasOpen ? '📋 Answer Key' : 'Hide Answer Key';
+  if (!wasOpen) box.scrollIntoView({ behavior: 'smooth' });
+});
+on('pdfBtn', 'click', () => {
+  const title = document.title;
+  const safe = (st.user || 'Student').replace(/[^\w\u0900-\u097F ]+/g, '').trim().replace(/\s+/g, '_');
+  document.title = 'UGC_NET_Mock_Answer_Key_' + safe;
+  window.print();
+  setTimeout(() => { document.title = title; }, 1000);
+});
+
+// ---------- admin ----------
+on('adminLink', 'click', () => go('adminLoginScreen'));
+on('adminBackBtn', 'click', () => go('gateScreen'));
+on('adminExitBtn', 'click', () => go('gateScreen'));
+on('adminPwBtn', 'click', () => {
+  if (el('adminPwInput').value.trim() !== '0987') {
+    el('adminPwErr').textContent = 'Wrong password.';
+    return;
+  }
+  el('adminPwErr').textContent = '';
+  el('adminPwInput').value = '';
+  paintAdmin();
+  go('adminPanel');
+});
+
+on('addQBtn', 'click', () => {
+  st.edit = -1;
+  el('formTitle').textContent = 'New Question';
+  el('fText').value = '';
+  [0, 1, 2, 3].forEach(n => { el('fOpt' + n).value = ''; });
+  el('fAns').value = '0';
+  el('addFormBox').style.display = 'block';
+  el('addFormBox').scrollIntoView({ behavior: 'smooth' });
+});
+on('cancelQBtn', 'click', () => { el('addFormBox').style.display = 'none'; });
+on('saveQBtn', 'click', () => {
+  const text = el('fText').value.trim();
+  const opts = [0, 1, 2, 3].map(n => el('fOpt' + n).value.trim());
+  const right = parseInt(el('fAns').value);
+  if (!text || opts.includes('')) {
+    alert('Please fill question text and all 4 options.');
+    return;
+  }
+  const unit = (st.edit >= 0 && Q[st.edit]) ? Q[st.edit][0] : 1;
+  const item = [unit, text, opts, right];
+  if (st.edit >= 0) Q[st.edit] = item;
+  else Q.push(item);
+  fresh();
+  el('addFormBox').style.display = 'none';
+  paintAdmin();
+});
+on('saveAllBtn', 'click', () => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(Q));
+    alert('✅ All questions saved successfully!');
+  } catch (err) {
+    alert('Save failed: ' + err.message);
+  }
+});
+
+function paintAdmin() {
+  const list = el('adminQList');
+  list.innerHTML = '';
+  if (Q.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:#666;">No questions yet. Click "+ Add Question".</p>';
+    return;
+  }
+  Q.forEach(([unit, text, opts, right], i) => {
+    const card = document.createElement('div');
+    card.className = 'admin-card';
+    const spans = opts.map((o, j) => {
+      const ok = j === right;
+      return `<span style="${ok ? 'font-weight:700;color:#166534;' : ''}">${j + 1}. ${o}${ok ? ' ✓' : ''}</span>`;
+    }).join('');
+    card.innerHTML = `
+      <div class="q-head">
+        <span class="q-num">Q${i + 1}</span>
+        <div class="admin-actions">
+          <button class="btn btn-outline" style="padding:6px 12px;font-size:12px;" data-edit="${i}">✏️ Edit</button>
+          <button class="btn btn-danger" style="padding:6px 12px;font-size:12px;" data-del="${i}">🗑️ Delete</button>
+        </div>
+      </div>
+      <div class="q-text">${text}</div>
+      <div class="opts-list">${spans}</div>`;
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll('[data-edit]').forEach(b => {
+    b.onclick = () => {
+      const i = +b.dataset.edit;
+      const [, text, opts, right] = Q[i];
+      st.edit = i;
+      el('formTitle').textContent = 'Edit Question #' + (i + 1);
+      el('fText').value = text;
+      opts.forEach((o, n) => { el('fOpt' + n).value = o; });
+      el('fAns').value = right;
+      el('addFormBox').style.display = 'block';
+      el('addFormBox').scrollIntoView({ behavior: 'smooth' });
+    };
+  });
+  list.querySelectorAll('[data-del]').forEach(b => {
+    b.onclick = () => {
+      const i = +b.dataset.del;
+      if (!confirm('Delete Question #' + (i + 1) + '?')) return;
+      Q.splice(i, 1);
+      fresh();
+      paintAdmin();
+    };
+  });
+}
+
+// ---------- exam ----------
+function begin() {
+  st.live = true; st.why = ''; st.auto = false;
+  st.t0 = Date.now();
+  document.body.classList.add('exam-on');
+  fullOn();
+  el('startScreen').classList.remove('active');
+  el('examScreen').classList.add('active');
+  makePalette();
+  jump(0);
+  st.tid = setInterval(tickTock, 1000);
+}
+
+function tickTock() {
+  st.secs -= 1;
+  const mm = String(Math.floor(st.secs / 60)).padStart(2, '0');
+  const ss = String(st.secs % 60).padStart(2, '0');
+  el('timerBox').textContent = mm + ':' + ss;
+  if (st.secs <= 300) el('timerBox').classList.add('low');
+  if (st.secs <= 0) {
+    clearInterval(st.tid);
+    st.auto = true;
+    submitNow();
+  }
+}
+
+function makePalette() {
+  const grid = el('paletteGrid');
+  grid.innerHTML = '';
+  for (let n = 0; n < st.n; n++) {
+    const b = document.createElement('button');
+    b.className = 'pbtn';
+    b.textContent = n + 1;
+    b.onclick = () => { st.seen[st.i] = true; jump(n); };
+    grid.appendChild(b);
+  }
+}
+
+function jump(n) {
+  if (n < 0 || n >= st.n) return;
+  st.pick[st.i] = st.ans[st.i];
+  st.seen[st.i] = true;
+  st.i = n;
+  st.seen[n] = true;
+  paintQuestion();
+  paintPalette();
+}
+
+function paintQuestion() {
+  const [, text, opts] = Q[st.i];
+  el('unitTag').textContent = '';
+  el('qNumLabel').textContent = `Question ${st.i + 1} / ${st.n}`;
+  el('qText').textContent = text;
+  el('passageBox').style.display = 'none';
+  const box = el('optsBox');
+  box.innerHTML = '';
+  opts.forEach((o, idx) => {
+    const row = document.createElement('div');
+    row.className = 'opt' + (st.pick[st.i] === idx ? ' selected' : '');
+    row.innerHTML = '<span class="dot"></span><span>' + o + '</span>';
+    row.onclick = () => { st.pick[st.i] = idx; paintQuestion(); };
+    box.appendChild(row);
+  });
+  el('prevBtn').disabled = st.i === 0;
+  el('nextBtn').textContent = st.i === st.n - 1 ? 'Save' : 'Save & Next →';
+}
+
+function paintPalette() {
+  document.querySelectorAll('.pbtn').forEach((b, i) => {
+    b.classList.remove('st-nv', 'st-na', 'st-an', 'st-mk', 'cur');
+    if (st.mark[i]) b.classList.add('st-mk');
+    else if (st.ans[i] !== -1) b.classList.add('st-an');
+    else if (st.seen[i]) b.classList.add('st-na');
+    else b.classList.add('st-nv');
+    if (i === st.i) b.classList.add('cur');
+  });
+}
+
+function submitNow() {
+  st.live = false;
+  document.body.classList.remove('exam-on');
+  el('fsOverlay').style.display = 'none';
+  fullOff();
+  el('examScreen').classList.remove('active');
+  el('resultScreen').classList.add('active');
+  window.scrollTo(0, 0);
+
+  let good = 0, bad = 0, skipped = 0;
+  Q.forEach((q, i) => {
+    if (st.ans[i] === -1) skipped++;
+    else if (st.ans[i] === q[3]) good++;
+    else bad++;
+  });
+
+  el('scoreBig').textContent = good * 2 + '/' + st.n * 2;
+  el('stCorrect').textContent = good;
+  el('stAttempt').textContent = good + bad;
+  el('stNotAttempt').textContent = skipped;
+  el('resName').textContent = st.user;
+  el('stWrong').textContent = bad;
+  el('stSkip').textContent = skipped;
+  el('stPct').textContent = Math.round(good / st.n * 100) + '%';
+
+  let note = 'Your Score';
+  if (st.why === 'tab') note = '⚠️ You opened another tab/window/app — the test was auto-submitted. Your Score';
+  else if (st.auto) note = '⏰ 50 minutes are over — the test was auto-submitted. Your Score';
+  el('resNote').textContent = note;
+
+  const review = el('reviewList');
+  review.innerHTML = '';
+  const rows = el('keyTbody');
+  rows.innerHTML = '';
+
+  Q.forEach(([, text, opts, right], i) => {
+    const got = st.ans[i];
+    const card = document.createElement('div');
+    let cls = 'skip', label = 'Skipped', box = 'review-card', res = '— Skipped';
+    if (got === right) { cls = 'ok'; label = 'Correct'; box = 'review-card right'; res = '✅ Correct'; }
+    else if (got !== -1) { cls = 'no'; label = 'Wrong'; box = 'review-card wrong'; res = '❌ Wrong'; }
+    card.className = box;
+
+    let html = `<div class="rlabel ${cls}">Q${i + 1} · ${label}</div>`;
+    html += `<div style="font-size:14px;">${text}</div>`;
+    html += `<div class="ans-line">Correct answer: <b>${right + 1}. ${opts[right]}</b></div>`;
+    if (got !== -1 && got !== right) html += `<div class="ans-line">Your answer: ${got + 1}. ${opts[got]}</div>`;
+    card.innerHTML = html;
+    review.appendChild(card);
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i + 1}</td><td><b>${right + 1}</b></td><td>${got === -1 ? '—' : got + 1}</td><td>${res}</td>`;
+    rows.appendChild(tr);
+  });
+
+  el('keyBox').style.display = 'none';
+  el('keyBtn').textContent = '📋 Answer Key';
+}
+</script>
+</body>
+</html>
